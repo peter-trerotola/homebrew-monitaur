@@ -1,6 +1,6 @@
 cask "monitaurus" do
-  version "2.2.0"
-  sha256 "144d3cd2e6d6d646951a86fa4838e5c592bdcf665be24419cb464bdfe09627e4"
+  version "2.2.1"
+  sha256 "3b9fabd1c4f4ae381e3a86e478f24ec6a1c58f09f4081f6df8343a01cfd7e038"
 
   url "https://github.com/peter-trerotola/monitaurus/releases/download/v#{version}/monitaurus_#{version}_darwin_all.tar.gz"
   name "monitaurus"
