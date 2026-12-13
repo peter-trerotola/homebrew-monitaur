@@ -1,0 +1,27 @@
+name: Sync cask with latest monitaurus release
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update cask to latest release
+        run: |
+          set -euo pipefail
+          TAG=$(curl -fsSL https://api.github.com/repos/peter-trerotola/monitaurus/releases/latest | jq -r .tag_name)
+          VER=${TAG#v}
+          CUR=$(grep -o 'version "[0-9.]*"' Casks/monitaurus.rb | grep -o '[0-9.]*')
+          [ "$VER" = "$CUR" ] && { echo "up to date ($CUR)"; exit 0; }
+          SHA=$(curl -fsSL "https://github.com/peter-trerotola/monitaurus/releases/download/${TAG}/checksums.txt" | awk '/darwin_all/{print $1}')
+          [ -n "$SHA" ] || { echo "no darwin_all checksum for $TAG"; exit 1; }
+          sed -i -E "s/version \"[0-9.]+\"/version \"$VER\"/; s/sha256 \"[0-9a-f]+\"/sha256 \"$SHA\"/" Casks/monitaurus.rb
+          git config user.name monitaurus-bot
+          git config user.email peter.trerotola@gmail.com
+          git add Casks/monitaurus.rb
+          git commit -m "monitaurus ${VER} (auto-sync)"
+          git push
