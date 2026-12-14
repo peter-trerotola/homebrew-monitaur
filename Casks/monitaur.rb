@@ -1,20 +1,20 @@
-cask "monitaurus" do
+cask "monitaur" do
   version "2.3.0"
-  sha256 "8e1de7f6dd13c28a4034074dfd05baf9f635f3864a52dc6a67058570ee9e32b1"
+  sha256 "79518817f1134c80f3d91d34aa286619b3184829087a9c1744dd49d059db3ae6"
 
-  url "https://github.com/peter-trerotola/monitaurus/releases/download/v#{version}/monitaurus_#{version}_darwin_all.tar.gz"
-  name "monitaurus"
+  url "https://github.com/peter-trerotola/monitaur/releases/download/v#{version}/monitaur_#{version}_darwin_all.tar.gz"
+  name "monitaur"
   desc "Eats every event stream, spits out only what you want - token-free event waiting for AI agents"
-  homepage "https://github.com/peter-trerotola/monitaurus"
+  homepage "https://github.com/peter-trerotola/monitaur"
 
-  binary "monitaurus"
+  binary "monitaur"
 
   # The binary is a universal static build, but it is not yet signed or
   # notarized, so Gatekeeper would block the first run. The checksum above
   # is the integrity guarantee; drop the quarantine flag after staging.
   postflight do
     system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{staged_path}/monitaurus"],
+                   args: ["-dr", "com.apple.quarantine", "#{staged_path}/monitaur"],
                    must_succeed: false
   end
 end

@@ -1,7 +1,7 @@
-# homebrew-monitaurus
+# homebrew-monitaur
 
-Homebrew tap for [monitaurus](https://github.com/peter-trerotola/monitaurus) 🦖
+Homebrew tap for [monitaur](https://github.com/peter-trerotola/monitaur) 🦖
 
 ```
-brew install --cask peter-trerotola/monitaurus/monitaurus
+brew install --cask peter-trerotola/monitaur/monitaur
 ```
