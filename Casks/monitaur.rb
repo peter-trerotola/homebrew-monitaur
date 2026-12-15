@@ -12,9 +12,10 @@ cask "monitaur" do
   # The binary is a universal static build, but it is not yet signed or
   # notarized, so Gatekeeper would block the first run. The checksum above
   # is the integrity guarantee; drop the quarantine flag after staging.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{staged_path}/monitaur"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "monitaur"],
+        chdir:        ".",
+        must_succeed: false
   end
 end
